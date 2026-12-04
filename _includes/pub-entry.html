@@ -1,0 +1,30 @@
+{% comment %}
+  One publication. Usage: {% include pub-entry.html pub=post %}; add num=forloop.index to show a [n] label.
+  Front matter used: title, authors (HTML; wrap yourself in <b>), venue, venue_short, date,
+  paperurl, codeurl, demourl, thumbnail and poster (files in /images/pubs/), excerpt (shown as the abstract).
+{% endcomment %}
+{% include base_path %}
+{% assign p = include.pub %}
+{% assign pid = p.id | slugify %}
+<div class="pub" id="pub-{{ pid }}">
+  <div class="pub__preview">
+    {% if p.thumbnail %}
+      <img src="{{ base_path }}/images/pubs/{{ p.thumbnail }}" alt="Figure from {{ p.title }}" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="pub__body">
+    <div class="pub__title">{% if include.num %}[{{ include.num }}] {% endif %}{% if p.paperurl %}<a href="{{ p.paperurl }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+    <div class="pub__authors">{{ p.authors }}</div>
+    <div class="pub__venue"><em>{% if p.venue_short %}{{ p.venue_short }}{% else %}{{ p.venue }}, {{ p.date | date: "%Y" }}{% endif %}</em></div>
+    <div class="pub__links">
+      {% if p.excerpt %}<a href="#abs-{{ pid }}" role="button" aria-expanded="false" aria-controls="abs-{{ pid }}" onclick="togglePubAbstract(this); return false;">abstract</a>{% endif %}
+      {% if p.paperurl %}<a href="{{ p.paperurl }}">{% if p.paperurl contains 'arxiv.org' %}arXiv{% else %}paper{% endif %}</a>{% endif %}
+      {% if p.codeurl %}<a href="{{ p.codeurl }}">code</a>{% endif %}
+      {% if p.poster %}<a href="{{ base_path }}/images/pubs/{{ p.poster }}" target="_blank" rel="noopener">poster</a>{% endif %}
+      {% if p.demourl %}<a href="{{ p.demourl }}">website</a>{% endif %}
+    </div>
+    {% if p.excerpt %}
+      <div class="pub__abstract" id="abs-{{ pid }}" hidden>{{ p.excerpt | strip_html }}</div>
+    {% endif %}
+  </div>
+</div>

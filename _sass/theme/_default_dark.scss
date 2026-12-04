@@ -1,0 +1,57 @@
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+/* Color codes used for the theme */
+$gray                       : #7a8288;
+$dark-gray                  : mix(#000, $gray, 40%);
+$darker-gray                : mix(#000, $gray, 60%);
+$light-gray                 : mix(#fff, $gray, 50%);
+
+$background                 : #14161a;
+$surface                    : #1c1f26;
+$background-light           : #2a2e37;
+$background-lighter         : #333844;
+$text                       : #e8e9ec;
+$link                       : #8ba4ff;
+$link-dark                  : mix(#000, $link, 20%);
+$link-light                 : mix(#fff, $link, 20%);
+
+/* Color codes used for the site */
+$danger-color               : #ee5f5b;
+$info-color                 : #2f7f93;
+$notice-color               : #7a8288;
+$success-color              : #62c462;
+$warning-color              : #f89406;
+
+/* Other basic settings for the template */
+$border-radius              : 4px;
+$box-shadow                 : 0 1px 1px rgba(0, 0, 0, 0.125);
+$global-transition          : all 0.2s ease-in-out;
+$masthead-height            : 70px;
+$navicon-width              : 28px;
+$navicon-height             : 4px;
+$sidebar-link-max-width     : 250px;
+$sidebar-screen-min-width   : 1024px;
+
+/* Dark theme for the site */
+html[data-theme="dark"] {
+    --global-base-color                 : #{$background};
+    --global-bg-color                   : #{$background};
+    --global-surface-color              : #{$surface};
+    --global-footer-bg-color            : #{$surface};
+    --global-border-color               : #2c313b;
+    --global-dark-border-color          : #{$background-light};
+    --global-code-background-color      : #1a1d24;
+    --global-code-text-color            : #d7dae0;
+    --global-fig-caption-color          : #9aa0ac;
+    --global-accent-color               : #{$link};
+    --global-link-color                 : #{$link};
+    --global-link-color-hover           : #{$link-light};
+    --global-link-color-visited         : #{$link-light};
+    --global-masthead-link-color        : #{$text};
+    --global-masthead-link-color-hover  : #ffffff;
+    --global-text-color                 : #{$text};
+    --global-text-color-light           : #9aa0ac;
+    --global-thead-color                : #{$background-lighter};
+}

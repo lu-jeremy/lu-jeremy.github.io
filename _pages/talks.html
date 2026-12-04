@@ -1,0 +1,19 @@
+---
+# In progress — hidden from nav and sitemap until you add talks.
+# Add one by copying _talks/_template.md. Re-link in _data/navigation.yml when ready.
+layout: archive
+title: "Talks"
+permalink: /talks/
+author_profile: false
+sitemap: false
+classes:
+  - left-column
+---
+
+{% if site.talks.size > 0 %}
+  {% for post in site.talks reversed %}
+    {% include archive-single-talk.html %}
+  {% endfor %}
+{% else %}
+  <p>Talks coming soon.</p>
+{% endif %}
